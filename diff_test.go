@@ -64,3 +64,13 @@ func TestCompareThresholdIsInclusive(t *testing.T) {
 		t.Fatalf("want drop at threshold to regress, got %d", report.Regressions)
 	}
 }
+
+func TestCompareEmptyRuns(t *testing.T) {
+	report := Compare(run("base"), run("next"), 0.02)
+	if len(report.Changes) != 0 {
+		t.Fatalf("want no changes, got %d", len(report.Changes))
+	}
+	if report.Regressions != 0 {
+		t.Fatalf("want no regressions, got %d", report.Regressions)
+	}
+}
